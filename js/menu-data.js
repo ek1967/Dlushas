@@ -61,7 +61,7 @@ window.DLUSHAS = {
 
     Each item has:
       id        a unique short English name, never shown to customers
-      he / en   Hebrew name and/or English nickname (at least one)
+      en / he   English name (shown first) and/or Hebrew name (at least one)
       desc      the description line
       price     one price            — OR —
       sizes     a list of { he, price } when there are two prices
@@ -350,7 +350,6 @@ window.DLUSHAS = {
         },
         {
           id: "hot-oats",
-          he: "קערת",
           en: "Hot oats",
           desc: "שיבולת שועל חמה ומנחמת עם צ'יה, קינמון, פירות, מייפל ווניל, תערובת זרעים",
           price: 34,

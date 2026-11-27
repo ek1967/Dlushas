@@ -3,10 +3,10 @@
   Colours and spacing are named once in :root (the first rule) and reused
   everywhere, so changing a colour there changes it across the whole site.
 */
-:root{--deep:#123C39;--green:#13514A;--text:#24504A;--mint:#8FBCB7;--pale:#DCEBE6;--butter:#FDEBAE;--cream:#FBF7EE;--orange:#A9551C;--lat:"Libre Caslon Text",Georgia,serif;--gut:clamp(20px,5vw,72px);--gap:clamp(72px,10vw,136px)}
+:root{--deep:#123C39;--green:#13514A;--text:#24504A;--mint:#8FBCB7;--pale:#DCEBE6;--butter:#FDEBAE;--cream:#FBF7EE;--orange:#A9551C;--lat:"Playfair Display",Georgia,serif;--head:"Frank Ruhl Libre","Times New Roman",serif;--gut:clamp(20px,5vw,72px);--gap:clamp(72px,10vw,136px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--deep);color:var(--text);font:500 1.1875rem/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--deep);color:var(--text);font:500 1.1875rem/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,ul,figure,blockquote{margin:0}
 ul{padding:0;list-style:none}
 img,video{display:block;max-width:100%}
@@ -164,16 +164,16 @@ a{color:inherit}
 abbr{font:600 .8rem/1 var(--lat);border:1px solid #3A6F63;border-radius:4px;padding:3px 6px;text-decoration:none;color:#2F6A5F}
 .hb{color:var(--orange)}
 .pr{font-family:var(--lat);font-weight:600;color:var(--deep);font-size:1.15rem;white-space:nowrap}
-.pr small{font:500 .95rem Heebo,sans-serif;color:var(--text)}
+.pr small{font:500 .95rem Assistant,sans-serif;color:var(--text)}
 .item-buy{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
 .prices{display:flex;flex-direction:column;align-items:flex-end;line-height:1.5}
 .item.off .item-txt,.item.off .prices{opacity:.55}
 .soldout{font-weight:700;font-size:1rem;color:var(--deep);border:1px dashed rgba(18,60,57,.5);border-radius:999px;padding:6px 14px}
 
 /* The round "+" button and the  − 1 +  stepper */
-.add,.stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:var(--cream);color:var(--deep);font:700 1.5rem/1 Heebo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;position:relative;flex:none}
+.add,.stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:var(--cream);color:var(--deep);font:700 1.5rem/1 Assistant,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;position:relative;flex:none}
 .add:hover,.stepper button:hover{background:var(--green);color:#fff}
-.badge{position:absolute;top:-8px;inset-inline-end:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--orange);color:#fff;font:700 .875rem/24px Heebo,sans-serif}
+.badge{position:absolute;top:-8px;inset-inline-end:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--orange);color:#fff;font:700 .875rem/24px Assistant,sans-serif}
 .stepper{display:inline-flex;align-items:center;gap:6px}
 .stepper .qty{min-width:1.6em;text-align:center;font-weight:700;color:var(--deep);font-size:1.2rem}
 .stepper.big button{width:50px;height:50px}
@@ -187,7 +187,7 @@ abbr{font:600 .8rem/1 var(--lat);border:1px solid #3A6F63;border-radius:4px;padd
 .revs blockquote{flex:0 0 min(82vw,360px);scroll-snap-align:start;margin-bottom:0}
 
 /* ---------- Order bar (bottom of the screen) ---------- */
-.cartbar{position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));inset-inline:12px;margin-inline:auto;max-width:520px;min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 24px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 1.1875rem Heebo,sans-serif;cursor:pointer;box-shadow:0 6px 26px rgba(18,60,57,.38)}
+.cartbar{position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));inset-inline:12px;margin-inline:auto;max-width:520px;min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 24px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 1.1875rem Assistant,sans-serif;cursor:pointer;box-shadow:0 6px 26px rgba(18,60,57,.38)}
 .cartbar:hover{background:#8f4716}
 .cartbar .cartbar-label{margin-inline-end:auto}
 .cartbar #cartbar-count{font-weight:500}
@@ -217,7 +217,7 @@ abbr{font:600 .8rem/1 var(--lat);border:1px solid #3A6F63;border-radius:4px;padd
 
 /* Text boxes */
 .field{display:block;margin-top:20px;font-weight:700;color:var(--deep)}
-.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 14px;border:2px solid rgba(18,60,57,.45);border-radius:12px;background:#fff;color:var(--deep);font:500 1.125rem/1.4 Heebo,sans-serif}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 14px;border:2px solid rgba(18,60,57,.45);border-radius:12px;background:#fff;color:var(--deep);font:500 1.125rem/1.4 Assistant,sans-serif}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
 .field [aria-invalid]{border-color:#B3261E}
 .error{color:#B3261E;font-weight:700;font-size:1rem;margin-top:6px}
@@ -275,3 +275,30 @@ abbr{font:600 .8rem/1 var(--lat);border:1px solid #3A6F63;border-radius:4px;padd
 
 /* The order bar steps aside while a panel is open */
 body:has(dialog[open]) .cartbar{visibility:hidden}
+
+/* ==========================================================
+   VERSION 2 — brand typography and paper-cut dividers.
+   Everything that differs from version 1's look is in this block.
+   ========================================================== */
+
+/* Headlines: a Hebrew serif with character instead of a heavy sans */
+h1,h2,h3,.why dt,.strip b,.panel h3,.cat h3{font-family:var(--head);font-weight:700;letter-spacing:0}
+h1,h2{line-height:1.14;font-weight:900}
+body{font-weight:500;font-size:1.25rem}
+.lat{font-weight:600}
+.hero .all{font-style:italic;font-size:1.3rem}
+.pr{font-variant-numeric:lining-nums}
+.total,.cartbar,.cta,.chips a{font-weight:700}
+
+/* Menu: the English name leads, the Hebrew name sits beneath it */
+.cat h3 .lat{font-size:inherit;font-weight:700;color:inherit}
+.cat-he{font-family:var(--head);font-weight:700;font-size:1.3rem;color:#3A6F63}
+.item h4{font-family:var(--head);font-size:1.35rem}
+.item h4 .lat{font-size:1.4rem;font-weight:700}
+.he-name{display:block;font-weight:700;color:var(--deep);line-height:1.4}
+.line-txt strong .lat{font-weight:700}
+
+/* Paper-cut dividers: layered arcs with a cream cut edge, like the logo */
+.wave{height:clamp(56px,8.5vw,124px);overflow:visible}
+.cut-shadow{filter:url(#cut-shadow)}
+.cut-line{fill:none;stroke:#FBF7EE;stroke-width:3;vector-effect:non-scaling-stroke}

@@ -48,7 +48,11 @@
   const items = new Map();
   menu.forEach((cat) => cat.items.forEach((item) => items.set(item.id, Object.assign({ cat }, item))));
 
-  const itemName = (item) => item.he || item.en;
+  // The English name leads on the page. For screen readers and for the
+  // WhatsApp message we give both, Hebrew first: "הפוך Cap your chinos".
+  const itemName = (item) => [item.he, item.en].filter(Boolean).join(" ");
+  // The name as it appears on the page: English in the serif face if there is one.
+  const nameNode = (item) => (item.en ? latin(item.en) : item.he);
   // An item's own sizes, or the sizes its category sets for everything in it.
   const sizesOf = (item) => item.sizes || (item.price == null ? item.cat.sizes : null) || null;
   const wantsMilk = (item) => Boolean(item.milk && config.milks.length);
@@ -248,10 +252,10 @@
         el(
           "h4",
           {},
-          item.he ? item.he : latin(item.en),
+          nameNode(item),
           tags.includes("fav") ? el("span", { class: "hb", role: "img", "aria-label": "חביב הבית" }, " ◆") : null
         ),
-        item.he && item.en ? latin(item.en, "nick") : null,
+        item.he && item.en ? el("span", { class: "he-name" }, item.he) : null,
         item.desc ? el("p", {}, item.desc) : null,
         tags.some((tag) => TAGS[tag])
           ? el(
@@ -280,7 +284,7 @@
           el(
             "header",
             { class: "cat-head" },
-            el("div", { class: "cat-title" }, el("h3", { id: headingId }, cat.he), latin(cat.en)),
+            el("div", { class: "cat-title" }, el("h3", { id: headingId }, latin(cat.en)), el("span", { class: "cat-he" }, cat.he)),
             cat.note ? el("p", { class: "note" }, cat.note) : null,
             cat.photo
               ? el("img", { src: cat.photo.src, alt: cat.photo.alt, loading: "lazy", width: 1000, height: 1333 })
@@ -368,8 +372,8 @@
   function openItem(item) {
     openedItem = item;
     const sizes = sizesOf(item);
-    doc.getElementById("item-title").replaceChildren(item.he ? item.he : latin(item.en));
-    doc.getElementById("item-desc").textContent = item.desc || "";
+    doc.getElementById("item-title").replaceChildren(nameNode(item));
+    doc.getElementById("item-desc").textContent = [item.en && item.he, item.desc].filter(Boolean).join(" · ");
 
     const fields = doc.getElementById("item-fields");
     const groups = [
@@ -472,14 +476,14 @@
       ...lines.map((line, index) => {
         const item = items.get(line.id);
         const name = itemName(item);
-        const details = lineDetails(line);
+        const details = [item.en && item.he, ...lineDetails(line)].filter(Boolean);
         return el(
           "li",
           {},
           el(
             "div",
             { class: "line-txt" },
-            el("strong", {}, item.he ? item.he : latin(item.en)),
+            el("strong", {}, nameNode(item)),
             details.length ? el("span", {}, details.join(" · ")) : null,
             line.note ? el("span", { class: "line-note" }, "״" + line.note + "״") : null
           ),

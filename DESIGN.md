@@ -309,14 +309,14 @@ Rules:
 
 ---
 
-## Where the current build differs from this guide
+## Where the builds stand against this guide
 
-Version 2 (`claude/site-v2-brand-type`) already follows the type, colour, divider, voice and accessibility rules. These points do not match yet:
+**Version 2 (`claude/site-v2-brand-type`) follows this guide.** Five gaps found when the guide was written have been closed; they sit in one labelled block at the end of `css/styles.css`:
 
-1. **Photo corners** are rounded by 16–18 px; the guide says 6 px at most.
-2. **Buttons** are full pills; the guide says 10 px corners, with pills kept for chips and tags.
-3. **The hero** holds two buttons of similar weight; the guide says one main action, so "navigate" should become a quiet button or a link.
-4. **Review cards and menu legend** use boxes; the guide prefers hairlines and space.
-5. **Tag letters (V, GF), the count badge and the size labels beside prices** are 13–15 px; the guide's minimum is 16 px.
+1. Photo corners reduced from 16–18 px to 6 px.
+2. Buttons changed from full pills to 10 px corners. Chips and tags stay fully rounded.
+3. The hero now has one main button; "navigate" is a text link beneath it.
+4. Reviews and the menu legend use hairlines and space instead of boxes.
+5. Tag letters, the count badge and size labels raised to the 16 px minimum.
 
-Version 1 (`claude/site-rebuild-ordering`) also differs on type: it uses heavy Heebo headlines and Hebrew-first menu names.
+**Version 1 (`claude/site-rebuild-ordering`) does not follow it.** It keeps the original mockup's look: heavy Heebo headlines, Hebrew-first menu names, wave dividers, rounded photos and pill buttons.

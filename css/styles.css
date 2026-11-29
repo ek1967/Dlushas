@@ -302,3 +302,31 @@ body{font-weight:500;font-size:1.25rem}
 .wave{height:clamp(56px,8.5vw,124px);overflow:visible}
 .cut-shadow{filter:url(#cut-shadow)}
 .cut-line{fill:none;stroke:#FBF7EE;stroke-width:3;vector-effect:non-scaling-stroke}
+
+/* ==========================================================
+   DESIGN.md fixes — the five places version 2 did not yet
+   follow the design guide.
+   ========================================================== */
+
+/* 1. Photos: crisp corners, like cut paper (6px at most) */
+.why .pic img,.strip img,.place .pics img,.hila img,.visit .pic img,.cat-head img{border-radius:6px}
+
+/* 2. Buttons: 10px corners. Full pills are kept for chips and tags only */
+.cta,.cartbar{border-radius:10px}
+
+/* 3. Hero: one main action. "Navigate" becomes a quiet text link beneath it */
+.hero-cta{flex-direction:column;align-items:center;gap:6px}
+.hero-cta .ghost{background:none;box-shadow:none;min-height:46px;padding:6px 14px;font-size:1.125rem;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.hero-cta .ghost:hover{background:none;text-decoration-thickness:2px}
+
+/* 4. Reviews and the menu legend: hairlines and space instead of boxes */
+.revs blockquote{background:none;border-radius:0;padding:20px 0 0;border-top:1px solid rgba(18,60,57,.3)}
+.revs{gap:28px}
+.key{border-top:1px solid rgba(18,60,57,.3);padding-top:22px}
+.pair{border:0;border-radius:0;padding:0}
+.pair .lat{color:var(--orange)}
+
+/* 5. Nothing smaller than 16px */
+abbr{font-size:1rem;padding:3px 7px}
+.badge{font-size:1rem;min-width:26px;height:26px;line-height:26px}
+.pr small{font-size:1rem}

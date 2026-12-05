@@ -336,3 +336,8 @@ abbr{font-size:1rem;padding:3px 7px}
 .teaser-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-block:8px}
 .teaser-pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
 @media(min-width:700px){.teaser-pics img{aspect-ratio:3/2}}
+
+/* Contact links: WhatsApp icon beside Hila's number, Instagram as an icon only */
+.links .ico{width:24px;height:24px;fill:currentColor;flex:none;margin-inline-end:8px}
+.links .icon-only{justify-content:center;min-width:44px}
+.links .icon-only .ico{width:30px;height:30px;margin:0}

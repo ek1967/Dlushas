@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כריכים וטוסטים | D'Lusha's דלוש'ס</title>
+<meta name="description" content="תפריט הכריכים והטוסטים של דלוש'ס, עגלת הקפה בכיכר בוני העיר בגני תקווה.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#174F48">
+<link rel="icon" href="images/logo-symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Playfair+Display:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+<!--
+  The page the printed QR code opens. It follows Hila's printed A4 sandwich menu.
+  The cards (names, descriptions, prices, photos) are drawn from js/menu-data.js,
+  so a price changed there changes here too. The fixed wording is in this file.
+-->
+<div class="sheet">
+
+<header class="top">
+<img class="symbol" src="images/logo-symbol.png" width="320" height="320" alt="">
+<img class="wordmark" src="images/menu/wordmark-tagline.png" width="1400" height="259" alt="D'Lusha's. It's all good">
+<h1 class="rule"><span>כריכים וטוסטים</span><span class="en" lang="en" dir="ltr">Sandwiches &amp; toasts</span></h1>
+<p class="status" id="status"></p>
+</header>
+
+<main>
+<section aria-labelledby="slice-h">
+<div class="sec-head">
+<div>
+<h2 id="slice-h">על הפרוסה <span class="en" lang="en" dir="ltr">Slice me up</span></h2>
+<p class="note">כריך מלחם מחמצת מקמחים מלאים בלבד, בעבודת יד</p>
+</div>
+<p class="sizes" data-sizes="slice"></p>
+</div>
+<ul class="cards" data-cat="slice"></ul>
+</section>
+
+<section aria-labelledby="toasts-h">
+<div class="sec-head">
+<div>
+<h2 id="toasts-h">טוסטים <span class="en" lang="en" dir="ltr">Toasts</span></h2>
+<p class="note">גבינות משובחות ממחלבה מקומית, נמסות בפה</p>
+</div>
+</div>
+<ul class="cards" data-cat="toasts"></ul>
+</section>
+
+<noscript><p class="note">כדי לראות את התפריט צריך להפעיל JavaScript בדפדפן.</p></noscript>
+</main>
+
+<footer class="foot">
+<p>גבינות מ"מגבן של דורון" · ללא הורמונים ואנטיביוטיקה · הממרחים תוצרת בית</p>
+<ul class="legend">
+<li><span class="fav" aria-hidden="true">◆</span> חביב הבית</li>
+<li><abbr title="טבעוני">V</abbr> טבעוני</li>
+<li><abbr title="ללא גלוטן" lang="en" dir="ltr">GF</abbr> ללא גלוטן</li>
+<li>כשר</li>
+<li>כל המחירים בשקלים</li>
+</ul>
+<nav class="links" aria-label="עוד">
+<a class="btn" href="index.html#menu">לתפריט המלא: קפה, שייקים ועוד</a>
+<a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=32.062956,34.871778" target="_blank" rel="noopener">לנווט לעגלה</a>
+</nav>
+</footer>
+
+</div>
+<script src="js/menu-data.js"></script>
+<script src="js/hours.js"></script>
+<script src="js/menu-page.js"></script>
+</body>
+</html>

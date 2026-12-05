@@ -11,6 +11,8 @@
 */
 (function () {
   const { config, menu } = window.DLUSHAS;
+  // Ordering can be switched off in menu-data.js; the site then only shows the menu.
+  const ordering = config.ordering !== false;
   const HOURS = window.DLUSHAS_HOURS;
   const doc = document;
   const STORAGE_KEY = "dlushas-order-v1";
@@ -189,6 +191,9 @@
 
     if (!isAvailable(item)) {
       control = el("span", { class: "soldout" }, "נגמר להיום");
+    } else if (!ordering) {
+      holder.replaceChildren();
+      return;
     } else if (hasOptions(item)) {
       // Needs a question answered first (size, flavour…), so "+" opens the options panel.
       control = el(
@@ -256,7 +261,7 @@
           tags.includes("fav") ? el("span", { class: "hb", role: "img", "aria-label": "חביב הבית" }, " ◆") : null
         ),
         item.he && item.en ? el("span", { class: "he-name" }, item.he) : null,
-        item.desc ? el("p", {}, item.desc) : null,
+        item.desc ? el("p", {}, item.desc + (item.season ? " · לפי העונה" : "")) : null,
         tags.some((tag) => TAGS[tag])
           ? el(
               "span",
@@ -458,7 +463,7 @@
   const countText = (n) => (n === 1 ? "פריט אחד" : n + " פריטים");
 
   function renderCartBar() {
-    const count = totalCount();
+    const count = ordering ? totalCount() : 0;
     cartBar.hidden = count === 0;
     doc.body.classList.toggle("has-order", count > 0);
     doc.getElementById("cartbar-count").textContent = countText(count);
@@ -616,6 +621,11 @@
   /* ---------- start ---------- */
 
   load();
+  if (!ordering) {
+    // Menu only: reword the two lines that promise ordering.
+    doc.body.classList.add("no-order");
+    doc.querySelectorAll("[data-menu-only]").forEach((node) => (node.textContent = node.dataset.menuOnly));
+  }
   drawMenu();
   renderCartBar();
 })();

@@ -14,6 +14,7 @@ There is no build step and no server. It is plain HTML, CSS and JavaScript, so a
 | `js/hours.js` | Works out "open now?" and which pickup times to offer. |
 | `js/order.js` | Draws the menu, keeps the order, builds the WhatsApp message. |
 | `js/site.js` | Hero videos, scrolling effects, the open/closed line. |
+| `menu.html` | The sandwich and toast menu the printed QR code opens (`/menu`). Follows Hila's printed sheet; its cards come from `js/menu-data.js`. Styled by `css/menu.css`, drawn by `js/menu-page.js`. |
 | `accessibility.html` | Accessibility statement (a draft for Hila to approve). |
 | `images/`, `video/` | Photos and the short hero films. |
 
@@ -21,6 +22,8 @@ There is no build step and no server. It is plain HTML, CSS and JavaScript, so a
 
 All of these are in `js/menu-data.js`. On GitHub: open the file, press the pencil, make the change, press **Commit changes**. The site republishes itself within a minute or so.
 
+- **Switch ordering on or off:** `ordering: false` near the top. While it is `false` the site shows the menu only, with no "+" buttons and no WhatsApp order. Change it to `true` to switch ordering on.
+- **Show an item on the QR menu page:** give it a `photo`. Items without a photo appear only on the full menu.
 - **Change a price:** change the number after `price:`.
 - **Sold out today:** add `available: false,` to the item. Remove it to bring the item back.
 - **Add an item:** copy a similar item, give it a new `id`, and change the text.

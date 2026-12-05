@@ -20,6 +20,10 @@ window.DLUSHAS = {
     whatsapp: "972509591386", // international format, no + or dashes
     phoneDisplay: "050-959-1386",
 
+    // Ordering through the site. false = people can read the menu but not order.
+    // Change to true to switch on the "+" buttons and the WhatsApp order.
+    ordering: false,
+
     // Minutes Hila needs between receiving an order and it being ready.
     leadMinutes: 15,
     // Pickup times are offered in steps of this many minutes.
@@ -282,15 +286,36 @@ window.DLUSHAS = {
           en: "The Kobi",
           desc: 'ממרח סלק ביתי, גבינת עיזים רכה "בושה", עלים, ויניגרט',
           tags: ["fav"],
+          photo: { src: "images/menu/kobi.jpg", alt: "כריך The Kobi" },
         },
         {
-          id: "avocado-pumpkin",
-          en: "Avocado / Pumpkin",
-          desc: "אבוקדו אורגני עם טחינה אתיופית, או דלעת צלויה עם ממרח זיתים ושקדים קלויים, לפי העונה",
-          tags: ["v"],
+          id: "trio",
+          en: "Trio",
+          desc: "ממרח פסטו שלנו, עגבניה מתוקה, מנגולד ופטה בעבודת יד",
+          photo: { src: "images/menu/trio.jpg", alt: "כריך Trio" },
         },
-        { id: "tune-in", en: "Tune-in", desc: "מהדורה מוגבלת. טונה, מיונז טומי, פרוסות מלפפון אורגני" },
-        { id: "trio", en: "Trio", desc: "ממרח פסטו שלנו, עגבניה מתוקה, מנגולד ופטה בעבודת יד" },
+        {
+          id: "tune-in",
+          en: "Tune-in",
+          desc: "טונה, מיונז טומי, פרוסות מלפפון אורגני",
+          photo: { src: "images/menu/tune-in.jpg", alt: "כריך Tune-in" },
+        },
+        {
+          id: "avocado-heaven",
+          en: "Avocado heaven",
+          desc: "אבוקדו אורגני עם טחינה אתיופית",
+          season: true, // shows "לפי העונה"
+          tags: ["v"],
+          photo: { src: "images/menu/avocado-heaven.jpg", alt: "כריך Avocado heaven" },
+        },
+        {
+          id: "smashing-pumpkins",
+          en: "Smashing pumpkins",
+          desc: "דלעת צלויה, ממרח זיתים ושקדים קלויים",
+          season: true,
+          tags: ["v"],
+          photo: { src: "images/menu/smashing-pumpkins.jpg", alt: "כריך Smashing pumpkins" },
+        },
         {
           id: "labane",
           en: "Hila's labane",
@@ -311,6 +336,7 @@ window.DLUSHAS = {
           desc: "כשרוצים גם טונה וגם טוסט. ברינזה, טונה ודיז'ון",
           price: 42,
           tags: ["fav"],
+          photo: { src: "images/menu/tuna-melt.jpg", alt: "טוסט Tuna melt" },
         },
         {
           id: "im-melting",
@@ -318,7 +344,21 @@ window.DLUSHAS = {
           desc: "גבינת ברינזה של דורון, שמן זית כתית על לחם מחמצת שיפון",
           price: 38,
         },
-        { id: "im-special", en: "I'm special", desc: "ממרח הפסטו שלנו ופרוסות עגבניה אורגנית", price: 39 },
+        {
+          id: "im-special",
+          en: "I'm special",
+          desc: "ממרח הפסטו שלנו ופרוסות עגבניה אורגנית",
+          price: 39,
+          photo: { src: "images/menu/im-special.jpg", alt: "טוסט I'm special" },
+        },
+        {
+          id: "gluten-free-toast",
+          en: "Gluten-free toast",
+          desc: 'טוסט בג\'בטה ללא גלוטן מבית "גלוטריה", עם גבינה נמסה',
+          price: 38,
+          tags: ["gf"],
+          photo: { src: "images/menu/gluten-free-toast.jpg", alt: "טוסט בג'בטה ללא גלוטן עם גבינה נמסה" },
+        },
       ],
     },
     {

@@ -49,8 +49,8 @@ Each is marked `TODO (ask Hila)` in `js/menu-data.js`.
 ## Before going live
 
 - [ ] Answer the questions above.
-- [ ] Hila reads and approves `accessibility.html`.
-- [ ] Remove the `noindex` line near the top of `index.html` and `accessibility.html` so Google can list the site.
-- [ ] Once there is a real address, make the `og:image` in `index.html` a full link (`https://…/images/share.jpg`).
+- [x] Accessibility statement published (December 2026). Update its date when the site changes.
+- [x] `noindex` removed, so Google can list the site.
+- [x] `og:image` is a full link on delushas.com.
 - [ ] Send a test order from an iPhone and from an Android phone.
 - [ ] Swap in the original full-quality photos if any look soft.

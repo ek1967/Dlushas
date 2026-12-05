@@ -277,7 +277,7 @@ window.DLUSHAS = {
       id: "slice",
       he: "על הפרוסה",
       en: "Slice me up",
-      note: "כריך מלחם מחמצת מקמחים מלאים בלבד, בעבודת יד. הגבינות מהמגבן של דורון, הממרחים תוצרת בית.",
+      note: "כריך מלחם מחמצת מקמחים מלאים בלבד, בעבודת יד",
       photo: { src: "images/sandwich.jpg", alt: "כריך מחמצת חצוי עם עלים ירוקים" },
       sizes: [{ he: "חצי", price: 24 }, { he: "שלם", price: 42 }], // every sandwich
       items: [

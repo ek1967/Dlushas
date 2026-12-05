@@ -330,3 +330,9 @@ body{font-weight:500;font-size:1.25rem}
 abbr{font-size:1rem;padding:3px 7px}
 .badge{font-size:1rem;min-width:26px;height:26px;line-height:26px}
 .pr small{font-size:1rem}
+
+/* Home page menu teaser: three of Hila's photos and a button to the full menu (menu.html) */
+.teaser{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.teaser-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-block:8px}
+.teaser-pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
+@media(min-width:700px){.teaser-pics img{aspect-ratio:3/2}}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלט QR לתפריט | D'Lusha's</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800;900&family=Playfair+Display:wght@700&display=swap">
+<!--
+  Two A4 pages to print at home:
+  1. a sign for the cart, 2. four table cards to cut out.
+  Print from a browser with: A4, portrait, margins "None", scale 100%,
+  and "Background graphics" switched on.
+  The QR code (qr-menu.svg) opens https://delushas.com/menu.
+-->
+<style>
+@page{size:A4;margin:0}
+:root{--paper:#FBF0CC;--green:#174F48;--deep:#0F3B36;--orange:#C9612E;--rust:#A2461A;--soft:#3E3D35}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9E4D6}
+body{font-family:'Heebo',sans-serif;color:var(--green);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block}
+.en{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.24em;color:var(--rust)}
+p{margin:0}
+
+/* One A4 sheet. The 10 mm white edge is there because home printers can't print to the edge. */
+.a4{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:10mm;page-break-after:always;break-after:page;overflow:hidden}
+.a4:last-child{page-break-after:auto;break-after:auto}
+@media print{html,body{background:#fff}.a4{margin:0}.screen-note{display:none}}
+
+/* ---------- page 1: the sign ---------- */
+.sign{height:100%;background:var(--paper);border-radius:6px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20mm 16mm 16mm;text-align:center}
+.sign::before{content:"";position:absolute;inset:5mm;border:0.5mm solid var(--green);border-radius:4px;opacity:.55}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3mm}
+.sign .symbol{width:26mm;height:26mm}
+.sign .wordmark{width:105mm;height:auto}
+.call{display:flex;flex-direction:column;align-items:center;gap:2mm}
+.call h1{margin:0;font-weight:900;font-size:21mm;line-height:1;color:var(--green)}
+.call .en{font-size:5.2mm}
+.qr-box{background:#fff;border-radius:5mm;padding:10mm;box-shadow:0 2mm 5mm -2mm rgba(15,59,54,.35)}
+.sign .qr{width:88mm;height:88mm}
+.url{font-weight:700;font-size:6mm;direction:ltr;letter-spacing:.02em}
+.place{display:flex;align-items:center;gap:5mm;width:100%;font-size:4.6mm;font-weight:500;color:var(--soft)}
+.place::before,.place::after{content:"";flex:1;height:.3mm;background:var(--orange);opacity:.6}
+
+/* ---------- page 2: four table cards (A6 each) ---------- */
+.cards{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;position:relative}
+/* dashed cutting lines through the middle */
+.cards::before,.cards::after{content:"";position:absolute;border:0 dashed #9C9586}
+.cards::before{top:0;bottom:0;left:50%;border-left-width:.3mm}
+.cards::after{left:0;right:0;top:50%;border-top-width:.3mm}
+.card{margin:4mm;background:var(--paper);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8mm 6mm 7mm;text-align:center;position:relative}
+.card::before{content:"";position:absolute;inset:2.5mm;border:.35mm solid var(--green);border-radius:3px;opacity:.55}
+.card .brand{gap:1.5mm}
+.card .symbol{width:12mm;height:12mm}
+.card .wordmark{width:50mm;height:auto}
+.card h2{margin:0;font-weight:900;font-size:9mm;line-height:1}
+.card .en{font-size:2.8mm;letter-spacing:.2em}
+.card .qr-box{padding:5mm;border-radius:3mm}
+.card .qr{width:44mm;height:44mm}
+.card .url{font-size:3.6mm}
+.scissors{position:absolute;top:-2.2mm;left:calc(50% + 3mm);font-size:4mm;color:#9C9586;background:#fff;line-height:1}
+
+.screen-note{max-width:210mm;margin:10mm auto 0;font-size:15px;line-height:1.5;color:#3E3D35}
+</style>
+</head>
+<body>
+
+<p class="screen-note">להדפסה: A4, לאורך, שוליים "ללא", קנה מידה 100%, ולהפעיל "גרפיקת רקע". עמוד 1 הוא שלט לעגלה, עמוד 2 הוא ארבעה כרטיסים לשולחנות לגזור לאורך הקווים המקווקווים.</p>
+
+<!-- Page 1: the sign for the cart -->
+<section class="a4">
+<div class="sign">
+<div class="brand">
+<img class="symbol" src="../images/logo-symbol.png" alt="">
+<img class="wordmark" src="../images/menu/wordmark-tagline.png" alt="D'Lusha's. It's all good">
+</div>
+<div class="call">
+<h1>סרקו לתפריט</h1>
+<span class="en" lang="en" dir="ltr">Scan for our menu</span>
+</div>
+<div class="qr-box"><img class="qr" src="qr-menu.svg" alt="QR code to delushas.com/menu"></div>
+<p class="url">delushas.com/menu</p>
+<p class="place">כיכר בוני העיר · גני תקווה</p>
+</div>
+</section>
+
+<!-- Page 2: four table cards to cut out -->
+<section class="a4">
+<div class="cards">
+<span class="scissors" aria-hidden="true">✂</span>
+<div class="card"><div class="brand"><img class="symbol" src="../images/logo-symbol.png" alt=""><img class="wordmark" src="../images/menu/wordmark-tagline.png" alt="D'Lusha's"></div><div class="call"><h2>סרקו לתפריט</h2><span class="en" lang="en" dir="ltr">Scan for our menu</span></div><div class="qr-box"><img class="qr" src="qr-menu.svg" alt="QR code to delushas.com/menu"></div><p class="url">delushas.com/menu</p></div>
+<div class="card"><div class="brand"><img class="symbol" src="../images/logo-symbol.png" alt=""><img class="wordmark" src="../images/menu/wordmark-tagline.png" alt="D'Lusha's"></div><div class="call"><h2>סרקו לתפריט</h2><span class="en" lang="en" dir="ltr">Scan for our menu</span></div><div class="qr-box"><img class="qr" src="qr-menu.svg" alt="QR code to delushas.com/menu"></div><p class="url">delushas.com/menu</p></div>
+<div class="card"><div class="brand"><img class="symbol" src="../images/logo-symbol.png" alt=""><img class="wordmark" src="../images/menu/wordmark-tagline.png" alt="D'Lusha's"></div><div class="call"><h2>סרקו לתפריט</h2><span class="en" lang="en" dir="ltr">Scan for our menu</span></div><div class="qr-box"><img class="qr" src="qr-menu.svg" alt="QR code to delushas.com/menu"></div><p class="url">delushas.com/menu</p></div>
+<div class="card"><div class="brand"><img class="symbol" src="../images/logo-symbol.png" alt=""><img class="wordmark" src="../images/menu/wordmark-tagline.png" alt="D'Lusha's"></div><div class="call"><h2>סרקו לתפריט</h2><span class="en" lang="en" dir="ltr">Scan for our menu</span></div><div class="qr-box"><img class="qr" src="qr-menu.svg" alt="QR code to delushas.com/menu"></div><p class="url">delushas.com/menu</p></div>
+</div>
+</section>
+
+</body>
+</html>
